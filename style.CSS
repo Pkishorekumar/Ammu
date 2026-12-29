@@ -6,6 +6,36 @@
     --glass: rgba(255, 255, 255, .08);
 }
 
+#welcomeScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: linear-gradient(135deg, #260018, #8b164d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.welcomeContent h1 {
+  font-size: 38px;
+}
+
+.welcomeContent p {
+  margin: 20px 0 35px;
+}
+
+#enterBtn {
+  background: #ff4d88;
+  color: white;
+  border: 2px solid white;
+  padding: 15px 30px;
+  border-radius: 40px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
 * {
     margin: 0;
     padding: 0;
