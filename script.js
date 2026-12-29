@@ -9,6 +9,23 @@ const birthdayName = "Beautiful Soul!";
 // CHANGE THE BIRTHDAY MESSAGE IN THE HTML ABOVE
 
 document.getElementById("personName").textContent = birthdayName;
+/* ==================================
+   Song
+================================== */
+
+const music = document.getElementById("bgMusic");
+
+window.addEventListener("load", () => {
+   music.volume = 0.7;
+
+   music.play().catch(() => {
+      document.addEventListener("click", function startMusic() {
+         music.play();
+         document.removeEventListener("click", startMusic);
+      }, { once: true});
+   });
+});
+
 
 
 /* ==================================
