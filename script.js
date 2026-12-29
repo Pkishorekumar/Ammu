@@ -13,17 +13,40 @@ document.getElementById("personName").textContent = birthdayName;
    Song
 ================================== */
 
-const music = document.getElementById("bgMusic");
+// const music = document.getElementById("bgMusic");
 
-window.addEventListener("load", () => {
-   music.volume = 0.7;
+// window.addEventListener("load", () => {
+//    music.volume = 0.7;
 
-   music.play().catch(() => {
-      document.addEventListener("click", function startMusic() {
-         music.play();
-         document.removeEventListener("click", startMusic);
-      }, { once: true});
-   });
+//    music.play().catch(() => {
+//       document.addEventListener("click", function startMusic() {
+//          music.play();
+//          document.removeEventListener("click", startMusic);
+//       }, { once: true});
+//    });
+// });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const enterBtn = document.getElementById("enterBtn");
+  const welcomeScreen = document.getElementById("welcomeScreen");
+  const bgMusic = document.getElementById("bgMusic");
+
+  if (!enterBtn || !welcomeScreen || !bgMusic) return;
+
+  enterBtn.addEventListener("click", async function () {
+    try {
+      await bgMusic.play();
+    } catch (error) {
+      console.log("Music playback error:", error);
+    }
+
+    welcomeScreen.style.transition = "opacity 1s ease";
+    welcomeScreen.style.opacity = "0";
+
+    setTimeout(() => {
+      welcomeScreen.style.display = "none";
+    }, 1000);
+  });
 });
 
 
